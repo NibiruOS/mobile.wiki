@@ -1,5 +1,3 @@
-#summary Crazy ideas...
-
 # Introduction
 
 The objective of this page is discussing ideas for future framework improvements
