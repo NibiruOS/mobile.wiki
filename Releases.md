@@ -7,3 +7,5 @@ This section contains information about changes made between different releases.
 # 0.3-SNAPSHOT
   * [RoboVM](http://robovm.com/) integration for iOS native development support
   * Migration from [Maven](https://maven.apache.org/) to [Gradle](https://gradle.org/).
+  * SmartGWT and KendoUI support removal.
+  * Security split into a separated module?
