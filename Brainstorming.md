@@ -5,12 +5,15 @@ The objective of this page is discussing ideas for future framework improvements
 
 # Ideas
 
-  * Provide iOS support by creating native iOS views as PhoneGap plugins (this could be too complex).
   * Support key-based internationalization (for example,  using ConstantsWithLookup in GWT).
   * Provide customizable data in user profile.
   * Licensing module (using Oxen Java Commons licensing).
   * Server-client state synchronization.
   * Module for exposing Nibiru services as Android services in order to reuse them from different applications.
+  * Developing IDE tools.
+  * Adding a UI abstraction layer (using an [abstract model](https://github.com/lbrasseur/model) for bindings).
+  * Improve REST services, supporting [Retrofit](http://square.github.io/retrofit/) annotations (this will require writing GWT generators). Retrofit supports async callbacks, with a behavior pretty similar to GWT.
+
 
 
 Any idea/constructive criticism is welcome!
