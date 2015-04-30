@@ -5,4 +5,5 @@ This section contains information about changes made between different releases.
   * Initial release
 
 # 0.3-SNAPSHOT
-  * [RoboVM]() integration for iOS native development support
+  * [RoboVM](http://robovm.com/) integration for iOS native development support
+  * Migration from [Maven](https://maven.apache.org/) to [Gradle](https://gradle.org/).
