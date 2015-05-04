@@ -8,7 +8,7 @@ The objective of this page is discussing ideas for future framework improvements
   * Support key-based internationalization (for example,  using ConstantsWithLookup in GWT).
   * Provide customizable data in user profile.
   * Licensing module (using Oxen Java Commons licensing).
-  * Server-client state synchronization.
+  * Server-client state synchronization. An object tree update protocol. This could be useful async update (for example, for concurrent edit)
   * Module for exposing Nibiru services as Android services in order to reuse them from different applications.
   * Developing IDE tools.
   * Adding a UI abstraction layer (using an [abstract model](https://github.com/lbrasseur/model) for bindings).
