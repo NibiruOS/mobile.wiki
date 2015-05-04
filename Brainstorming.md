@@ -13,6 +13,10 @@ The objective of this page is discussing ideas for future framework improvements
   * Developing IDE tools.
   * Adding a UI abstraction layer (using an [abstract model](https://github.com/lbrasseur/model) for bindings).
   * Improve REST services, supporting [Retrofit](http://square.github.io/retrofit/) annotations (this will require writing GWT generators). Retrofit supports async callbacks, with a behavior pretty similar to GWT.
+  * Generic persistence services (like Spring repositories). It would require GWT code generation.
+  * Lambda support
+   * GWT: 2.8
+   * Android: [Retrolambda](https://github.com/orfjackal/retrolambda)
 
 
 
