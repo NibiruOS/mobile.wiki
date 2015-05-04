@@ -17,7 +17,6 @@ The objective of this page is discussing ideas for future framework improvements
   * Lambda support
    * GWT: 2.8
    * Android: [Retrolambda](https://github.com/orfjackal/retrolambda)
-
-
+  * Fragment-like functionality.
 
 Any idea/constructive criticism is welcome!
