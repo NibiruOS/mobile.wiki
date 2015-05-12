@@ -10,3 +10,4 @@ This section contains information about changes made between different releases.
   * SmartGWT and KendoUI support removal.
   * Security split into a separated module.
   * Sample app improvement.
+  * Looper and threading support classes.
