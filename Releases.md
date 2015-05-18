@@ -6,7 +6,8 @@ This section contains information about changes made between different releases.
 
 # 0.3-SNAPSHOT
   * [RoboVM](http://robovm.com) integration for iOS native development support
-  * [WinJS](https://dev.windows.com/en-us/develop/winjs) integration for Windows Phone development support
+  * [WinJS](https://dev.windows.com/en-us/develop/winjs) integration for [Windows Phone](https://www.windowsphone.com) development support.
+  * [Firefox OS](https://www.mozilla.org/en-US/firefox/os) support.
   * Migration from [Maven](https://maven.apache.org/) to [Gradle](https://gradle.org/).
   * SmartGWT and KendoUI support removal.
   * Security split into a separated module.
