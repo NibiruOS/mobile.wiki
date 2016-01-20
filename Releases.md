@@ -15,6 +15,7 @@ This section contains information about changes made between different releases.
   * Looper and threading support classes.
 
 # 0.4-SNAPSHOT
+  * Java 8 (lambdas) support using GWT 2.8 and [Retrolambda](https://github.com/orfjackal/retrolambda)
   * [AAJ UI](https://github.com/AAJTechnologies/ui) abstraction layer.
   * [AAJ Model](https://github.com/AAJTechnologies/model) integration.
   * [Vaadin](https://vaadin.com) support.
