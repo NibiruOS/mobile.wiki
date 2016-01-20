@@ -4,7 +4,7 @@ This section contains information about changes made between different releases.
 # 0.2
   * Initial release
 
-# 0.3-SNAPSHOT
+# 0.3
   * [RoboVM](http://robovm.com) integration for iOS native development support
   * [WinJS](https://dev.windows.com/en-us/develop/winjs) integration for [Windows Phone](https://www.windowsphone.com) development support.
   * [Firefox OS](https://www.mozilla.org/en-US/firefox/os) support.
@@ -13,3 +13,8 @@ This section contains information about changes made between different releases.
   * Security split into a separated module.
   * Sample app improvement.
   * Looper and threading support classes.
+
+# 0.4-SNAPSHOT
+  * [AAJ UI](https://github.com/AAJTechnologies/ui) abstraction layer.
+  * [AAJ Model](https://github.com/AAJTechnologies/model) integration.
+  * [Vaadin](https://vaadin.com) support.
