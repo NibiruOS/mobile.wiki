@@ -31,264 +31,50 @@ Typically, there will be a unique entry point for each application. For example,
 	}
 
 ### Asynchronous callbacks
-\end_layout
+Since the frameworks aims to be compatible with HTML5 development, it must take into account asynchronous callback handling. In other platforms (such as Android or iOS), you would simply create threads as needed (for example, when you are going to execute a blocking operation). However, GWT code is translated into JavaScript, which is single-threaded. When a blocking operation is excetued (such as an Ajax call or a WebSQL operation) is executed, a callback must be used.
 
-\begin_layout Standard
-Since the frameworks aims to be compatible with HTML5 development, it must
- take into account asynchronous callback handling.
- In other platforms (such as Android or iOS), you would simply create threads
- as needed (for example, when you are going to execute a blocking operation).
- However, GWT code is translated into JavaScript, which is single-threaded.
- When a blocking operation is excetued (such as an Ajax call or a WebSQL
- operation) is executed, a callback must be used.
-\end_layout
+So, portable code must be written using callbacks. In order to accomplish this, the package `ar.com.oxen.nibiru.mobile.core.api.async` provides the [Callback](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobile/core/api/async/Callback.java) interface, which aims to unifiy different callbacks used on different libraries.
 
-\begin_layout Standard
-So, portable code must be written using callbacks.
- In order to accomplish this, the package ar.com.oxen.nibiru.mobile.core.api.async
- provides the Callback interface, which aims to unifiy different callbacks
- used on different libraries.
-\end_layout
+The `ar.com.oxen.nibiru.mobile.core.impl.async` package provides some utility classes for asynchronous callback handling.
 
-\begin_layout Standard
-\begin_inset ERT
-status open
+The [BaseCallback](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobile/core/impl/async/BaseCallback.java) is a generic base class which implements the exception callback method, simply showing the error to the user with an alert message.
 
-\begin_layout Plain Layout
+On a layered application, callbacks usually will pass thorug different classes. However, each layer tipically would excetute some logic (otherwise, maybe the layer is poorly designed). Chaining callbacks is a tedious task, so we provide a class for this purpose, called [ChainCallback](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobile/core/impl/async/ChainCallback.java).
 
+It chains the exception callback method and provides a method for accessing the chained callback. For example, the following snippet shows how a login method could be implemented:
 
-\backslash
-lstinputlisting{../ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobi
-le/core/api/async/Callback.java}
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-The ar.com.oxen.nibiru.mobile.core.impl.async package provides some utility classes
- for asynchronous callback handling.
-\end_layout
-
-\begin_layout Standard
-The BaseCallback is a generic base class which implements the exception
- callback method, simply showing the error to the user with an alert message.
-\end_layout
-
-\begin_layout Standard
-\begin_inset ERT
-status open
-
-\begin_layout Plain Layout
-
-
-\backslash
-lstinputlisting{../ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobi
-le/core/impl/async/BaseCallback.java}
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-On a layered application, callbacks usually will pass thorug different classes.
- However, each layer tipically would excetute some logic (otherwise, maybe
- the layer is poorly designed).
- Chaining callbacks is a tedious task, so we provide a class for this purpose.
-\end_layout
-
-\begin_layout Standard
-\begin_inset ERT
-status open
-
-\begin_layout Plain Layout
-
-
-\backslash
-lstinputlisting{../ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobi
-le/core/impl/async/ChainCallback.java}
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-It chains the exception callback method and provides a method for accessing
- the chained callback.
- For example, the following snippet shows how a login method could be implemente
-d:
-\end_layout
-
-\begin_layout Standard
-\begin_inset listings
-inline false
-status open
-
-\begin_layout Plain Layout
-
-...
-\end_layout
-
-\begin_layout Plain Layout
-
-private void remoteLogin(final String username,
-\end_layout
-
-\begin_layout Plain Layout
-
+	...
+	private void remoteLogin(final String username,
 		final String password,
-\end_layout
-
-\begin_layout Plain Layout
-
 		Callback<Boolean> callback) {
-\end_layout
-
-\begin_layout Plain Layout
-
-	this.authenticationService.login(username,
-\end_layout
-
-\begin_layout Plain Layout
-
-			password,
-\end_layout
-
-\begin_layout Plain Layout
-
-			new ChainCallback<UserDto, Boolean>(callback) {
-\end_layout
-
-\begin_layout Plain Layout
-
-		@Override
-\end_layout
-
-\begin_layout Plain Layout
-
-		public void onSuccess(final UserDto userDto) {
-\end_layout
-
-\begin_layout Plain Layout
-
-			if (userDto != null) {
-\end_layout
-
-\begin_layout Plain Layout
-
-				// update profile, etc...
-\end_layout
-
-\begin_layout Plain Layout
-
-				getChained().onSuccess(true);
-\end_layout
-
-\begin_layout Plain Layout
-
-			} else {
-\end_layout
-
-\begin_layout Plain Layout
-
-				getChained().onSuccess(false);
-\end_layout
-
-\begin_layout Plain Layout
-
+		this.authenticationService.login(username,
+				password,
+				new ChainCallback<UserDto, Boolean>(callback) {
+			@Override
+			public void onSuccess(final UserDto userDto) {
+				if (userDto != null) {
+					// update profile, etc...
+					getChained().onSuccess(true);
+				} else {
+					getChained().onSuccess(false);
+				}
 			}
-\end_layout
-
-\begin_layout Plain Layout
-
 		}
-\end_layout
-
-\begin_layout Plain Layout
-
 	}
-\end_layout
+	...
 
-\begin_layout Plain Layout
+### Configuration
+The `ar.com.oxen.nibiru.mobile.core.api.config` package contains annotations used for application configuration. These include:
+* AppName: The name of the application.
+* AppVersion: The application version.
+* BaseUrl: Base URL, used for remote service calling.
 
-} 
-\end_layout
+Such annotations are used when configuring IoC injector for a given application (see example code).
 
-\begin_layout Plain Layout
+### Registration handling
+Some components (usually, listeners, handlers, etc.) require some kind of registration. When a component is registered inside another, a good approach is returning an object used for unregistering it in a future.  In order to unify such process, the `ar.com.oxen.nibiru.mobile.core.api.handler` package provides the [HandlerRegistration](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobile/core/api/handler/HandlerRegistration.java) interface.
 
-...
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Subsubsection
-Configuration
-\end_layout
-
-\begin_layout Standard
-The ar.com.oxen.nibiru.mobile.core.api.config package contains annotations used
- for application configuration.
- These include:
-\end_layout
-
-\begin_layout Itemize
-AppName: The name of the application.
-\end_layout
-
-\begin_layout Itemize
-AppVersion: The application version.
-\end_layout
-
-\begin_layout Itemize
-BaseUrl: Base URL, used for remote service calling.
-\end_layout
-
-\begin_layout Standard
-Such annotations are used when configuring IoC injector for a given application
- (see example code).
-\end_layout
-
-\begin_layout Subsubsection
-Registration handling
-\end_layout
-
-\begin_layout Standard
-Some components (usually, listeners, handlers, etc.) require some kind of
- registration.
- When a component is registered inside another, a good approach is returning
- an object used for unregistering it in a future.
- In order to unify such process, the ar.com.oxen.nibiru.mobile.core.api.handler
- provides the HandlerRegistration interface:
-\end_layout
-
-\begin_layout Standard
-\begin_inset ERT
-status open
-
-\begin_layout Plain Layout
-
-
-\backslash
-lstinputlisting{../ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobi
-le/core/api/handler/HandlerRegistration.java}
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Subsubsection
-Inversion of control
+###Inversion of control
 \end_layout
 
 \begin_layout Standard
