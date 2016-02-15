@@ -6,129 +6,31 @@ The `ar.com.oxen.nibiru.mobile.core` project contains common classes: unified AP
 The `ar.com.oxen.nibiru.mobile.core.api.app` package contains interfaces related to app setup.
 
 The [Bootstrap](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobile/core/api/app/Bootstrap.java) interface represents the steps which are neccessary in order to start the application on a given platform.
+To put it in another way, there are specific bootstrap for Android, GWT, etc.
 
-\begin_layout Standard
-To put it in another way, there are specific bootstrap for Android, GWT,
- etc.
-\end_layout
+On the other hand, the [EntryPoint](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobile/core/api/app/Endpoint.java) interface represents startup logic which is application-specific, but platform independent.
 
-\begin_layout Standard
-On the other side, the EntryPoint interface represents startup logic which
- is application-specific, but platform independent.
-\end_layout
+Typically, there will be a unique entry point for each application. For example, you could have an entry point like this:
 
-\begin_layout Standard
-\begin_inset ERT
-status open
-
-\begin_layout Plain Layout
-
-
-\backslash
-lstinputlisting{../ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobi
-le/core/api/app/EntryPoint.java}
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-Typically, there will be a unique entry point for each application.
- For example, you could have an entry point like this:
-\end_layout
-
-\begin_layout Standard
-\begin_inset listings
-inline false
-status open
-
-\begin_layout Plain Layout
-
-...
- imports, etc ...
-\end_layout
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\begin_layout Plain Layout
-
-public class SampleEntryPoint implements EntryPoint {
-\end_layout
-
-\begin_layout Plain Layout
-
-	private PlaceManager placeManager;
-\end_layout
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\begin_layout Plain Layout
-
-	@Inject
-\end_layout
-
-\begin_layout Plain Layout
-
-	public SampleEntryPoint(PlaceManager placeManager) {
-\end_layout
-
-\begin_layout Plain Layout
-
-		super();
-\end_layout
-
-\begin_layout Plain Layout
-
-		this.placeManager = placeManager;
-\end_layout
-
-\begin_layout Plain Layout
-
+	...
+	imports, etc
+	...
+	
+	public class SampleEntryPoint implements EntryPoint {
+		private PlaceManager placeManager;
+	
+		@Inject
+		public SampleEntryPoint(PlaceManager placeManager) {
+			this.placeManager = checkNotNull(placeManager);
+		}
+	
+		@Override
+		public void onApplicationStart() {
+			this.placeManager.createPlace(DefaultPlaces.LOGIN).go();
+		}
 	}
-\end_layout
 
-\begin_layout Plain Layout
-
-\end_layout
-
-\begin_layout Plain Layout
-
-	@Override
-\end_layout
-
-\begin_layout Plain Layout
-
-	public void onApplicationStart() {
-\end_layout
-
-\begin_layout Plain Layout
-
-		this.placeManager.createPlace(DefaultPlaces.LOGIN).go();
-\end_layout
-
-\begin_layout Plain Layout
-
-	}
-\end_layout
-
-\begin_layout Plain Layout
-
-}
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Subsubsection
-Asynchronous callbacks
+### Asynchronous callbacks
 \end_layout
 
 \begin_layout Standard
