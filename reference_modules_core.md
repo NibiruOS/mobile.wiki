@@ -123,375 +123,46 @@ The `ar.com.oxen.nibiru.mobile.core.api.ui` package includes interfaces for mani
 The remaining functionality is included in different subpackages.
 
 #### Place management
-\end_layout
+Navigation between views is represented through places. The `ar.com.oxen.nibiru.mobile.core.api.ui.place` package provides interfaces useful for accomplishing this task.
 
-\begin_layout Standard
-Navigation between views is represented through places.
- The ar.com.oxen.nibiru.mobile.core.api.ui.place package provides interfaces useful
- for accomplishing this task.
-\end_layout
+The [Place](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobile/core/api/ui/place/Place.java) interface abstracts this concept. Places are created using a [PlaceManager](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobile/core/api/ui/place/PlaceManager.java) instance.
 
-\begin_layout Standard
-The Place interface abstracts this concept:
-\end_layout
+Together, they allows navigating using a DSL-like syntax, using method chaining. For example:
 
-\begin_layout Standard
-\begin_inset ERT
-status open
+	...
+	placeManager.createPlace(DefaultPlaces.HOME)
+				.addParameter("message", message)
+				.go(false);  
+	...
 
-\begin_layout Plain Layout
 
+As seen on the example, there is an enumeration with identifiers for common places called [DefaultPlaces](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobile/core/api/ui/place/DefaultPlaces.java).
 
-\backslash
-lstinputlisting{../ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobi
-le/core/api/ui/place/Place.java}
-\end_layout
+#### Model-View-Presenter pattern
+The `ar.com.oxen.nibiru.mobile.core.api.ui.mvp` package provides interfaces for abstracting different implementations for 
+[MVP](http://martinfowler.com/eaaDev/PassiveScreen.html) pattern.
 
-\end_inset
+Under this pattern, the UI logic is contained into a [Presenter](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobile/core/api/ui/mvp/Presenter.java)which holds a reference to a [View](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobile/core/api/ui/mvp/View.java).
 
+The view shouldn't contain logic. Its responsibilities should be limited to showing data (including international
+ization) and firing events. This way, views can be easily replaced when changing the platform, while presenter keeps unchanged. This approach also allows taking advantage of native view capabilities.
 
-\end_layout
+When navigating to a specific place, a presenter for handling such place must be selected. This is accomplished by implementing a [PresenterMapper](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobile/core/api/ui/mvp/PresenterMapper.java).
 
-\begin_layout Standard
-Places are created using a PlaceManager instance:
-\end_layout
+The `ar.com.oxen.nibiru.mobile.core.impl.mvp` package provides base implementations for both, `PresenterMapper` and `Presenter`.
 
-\begin_layout Standard
-\begin_inset ERT
-status open
+The [BasePresenterMapper](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobile/core/impl/mvp/BasePresenterMapper.java) includes an inner class, `Cbk`, which allows an easy creation of callbacks. It injects the `AlertManager` automatically into the callback.
 
-\begin_layout Plain Layout
+Inside a presenter which extends [BasePresenter](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobile/core/impl/mvp/BasePresenter.java), you can simply could run something like this:
 
-
-\backslash
-lstinputlisting{../ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobi
-le/core/api/ui/place/PlaceManager.java}
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-Together, they allows navigating using a DSL-like syntax, using method chaining.
- For example:
-\end_layout
-
-\begin_layout Standard
-\begin_inset listings
-inline false
-status open
-
-\begin_layout Plain Layout
-
-...
-\end_layout
-
-\begin_layout Plain Layout
-
-placeManager.createPlace(DefaultPlaces.HOME)
-\end_layout
-
-\begin_layout Plain Layout
-
-			.addParameter("message", message)
-\end_layout
-
-\begin_layout Plain Layout
-
-			.go(false);  
-\end_layout
-
-\begin_layout Plain Layout
-
-...
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-As seen on the example, there is an enumeration with identifiers for common
- places:
-\end_layout
-
-\begin_layout Standard
-\begin_inset ERT
-status open
-
-\begin_layout Plain Layout
-
-
-\backslash
-lstinputlisting{../ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobi
-le/core/api/ui/place/DefaultPlaces.java}
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Paragraph
-Model-View-Presenter pattern
-\end_layout
-
-\begin_layout Standard
-The ar.com.oxen.nibiru.mobile.core.api.ui.mvp package provides interfaces for abstractin
-g different implementations for 
-\begin_inset CommandInset href
-LatexCommand href
-name "MVP"
-target "http://martinfowler.com/eaaDev/PassiveScreen.html"
-
-\end_inset
-
- pattern.
-\end_layout
-
-\begin_layout Standard
-Under this pattern, the UI logic is contained into a Presenter:
-\end_layout
-
-\begin_layout Standard
-\begin_inset ERT
-status open
-
-\begin_layout Plain Layout
-
-
-\backslash
-lstinputlisting{../ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobi
-le/core/api/ui/mvp/Presenter.java}
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-which holds a reference to a View:
-\end_layout
-
-\begin_layout Standard
-\begin_inset ERT
-status open
-
-\begin_layout Plain Layout
-
-
-\backslash
-lstinputlisting{../ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobi
-le/core/api/ui/mvp/View.java}
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-The view shouldn't contain logic.
- Its responsibilities should be limited to showing data (including international
-ization) and firing events.
- This way, views can be easily replaced when changing the platform.
- And presenter keeps unchanged.
- This approach also allows taking advantage of native view capabilities.
-\end_layout
-
-\begin_layout Standard
-When navigating to a specific place, a presenter for handling such place
- must be selected.
- This is accomplished by implementing a PresenterMapper:
-\end_layout
-
-\begin_layout Standard
-\begin_inset ERT
-status open
-
-\begin_layout Plain Layout
-
-
-\backslash
-lstinputlisting{../ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobi
-le/core/api/ui/mvp/PresenterMapper.java}
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-The package also provides abstractions for accessing widget data.
- The TakesValue interface allows accessing data from a widget (which must
- be adapted according the UI framework):
-\end_layout
-
-\begin_layout Standard
-\begin_inset ERT
-status open
-
-\begin_layout Plain Layout
-
-
-\backslash
-lstinputlisting{../ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobi
-le/core/api/ui/mvp/TakesValue.java}
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-While the HasChangeHandler represents a widget which can fire value change
- events.
-\end_layout
-
-\begin_layout Standard
-\begin_inset ERT
-status open
-
-\begin_layout Plain Layout
-
-
-\backslash
-lstinputlisting{../ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobi
-le/core/api/ui/mvp/HasChangeHandler.java}
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-Since many widgets can do both things (holding a value and firing change
- events), the HasValue interface combines both:
-\end_layout
-
-\begin_layout Standard
-\begin_inset ERT
-status open
-
-\begin_layout Plain Layout
-
-
-\backslash
-lstinputlisting{../ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobi
-le/core/api/ui/mvp/HasValue.java}
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-In a similar way, widget having click event (such as buttons) are abstracted
- by HasClickHandler interface:
-\end_layout
-
-\begin_layout Standard
-\begin_inset ERT
-status open
-
-\begin_layout Plain Layout
-
-
-\backslash
-lstinputlisting{../ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobi
-le/core/api/ui/mvp/HasClickHandler.java}
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-The ar.com.oxen.nibiru.mobile.core.impl.mvp package provides base implementations
- for both, PresenterMapper and Presenter.
-\end_layout
-
-\begin_layout Standard
-The BasePresenterMapper includes an inner class, Cbk, which allows an easy
- creation of callbacks.
- It injects the AlertManager automatically into the callback.
-\end_layout
-
-\begin_layout Standard
-\begin_inset ERT
-status open
-
-\begin_layout Plain Layout
-
-
-\backslash
-lstinputlisting{../ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobi
-le/core/impl/mvp/BasePresenter.java}
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-Inside a presenter which extends BasePresenter, you can simply could run
- something like this:
-\end_layout
-
-\begin_layout Standard
-\begin_inset listings
-inline false
-status open
-
-\begin_layout Plain Layout
-
-...
-\end_layout
-
-\begin_layout Plain Layout
-
-geolocationManager.watchPosition(new Cbk<Position>() {
-\end_layout
-
-\begin_layout Plain Layout
-
-	@Override
-\end_layout
-
-\begin_layout Plain Layout
-
-	public void onSuccess(Position result) {
-\end_layout
-
-\begin_layout Plain Layout
-
-		//...
-\end_layout
-
-\begin_layout Plain Layout
-
-	}
-\end_layout
-
-\begin_layout Plain Layout
-
-});
-\end_layout
-
-\begin_layout Plain Layout
-
-...
-\end_layout
+	...
+	geolocationManager.watchPosition(new Cbk<Position>() {
+		@Override
+		public void onSuccess(Position result) {
+			//...
+		}
+	});
+	...
 
 \end_inset
 
