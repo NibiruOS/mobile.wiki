@@ -65,9 +65,9 @@ It chains the exception callback method and provides a method for accessing the 
 
 ### Configuration
 The `ar.com.oxen.nibiru.mobile.core.api.config` package contains annotations used for application configuration. These include:
-* AppName: The name of the application.
-* AppVersion: The application version.
-* BaseUrl: Base URL, used for remote service calling.
+* `AppName`: The name of the application.
+* `AppVersion`: The application version.
+* `BaseUrl`: Base URL, used for remote service calling.
 
 Such annotations are used when configuring IoC injector for a given application (see example code).
 
@@ -80,7 +80,7 @@ The `ar.com.oxen.nibiru.mobile.core.ioc` package provides default Guice-based co
 ### Common classes
 There are interfaces which don't fit well into any of the above categories. They are stored inside `ar.com.oxen.nibiru.mobile.core.api.common` and `ar.com.oxen.nibiru.mobile.core.impl.common` packages - until we improve the design :).
 
-The [Configurable](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobile/core/api/common/Configurable.java) interface represent anything that can have parameters. [AbstractConfigurable](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobile/core/impl/common/AbstractConfigurable.java) provides a base implementation for configurables.
+The [Configurable](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobile/core/api/common/Configurable.java) interface represent anything that can have parameters. [BaseConfigurable](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobile/core/impl/common/BaseConfigurable.java) provides a base implementation for configurables.
 
 Meanwhile, [Identifiable](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/ar/com/oxen/nibiru/mobile/core/api/common/Identifiable.java) represents anything that has an identifier.
 
