@@ -1,6 +1,6 @@
 # Nibiru Mobile 0.4 Reference
 ## Introduction
-1. [Framework objective](../reference_introduction_framework_objective)
+1. [Framework objective](./reference_introduction_framework_objective)
 2. [Architecture](../reference_introduction_architecture)
 3. [Getting started](../reference_introduction_getting_started)
 
