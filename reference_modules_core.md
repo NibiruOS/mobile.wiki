@@ -85,120 +85,21 @@ The [Configurable](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/ja
 Meanwhile, [Identifiable](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobile/core/api/common/Identifiable.java) represents anything that has an identifier.
 
 ## Unified API components
-\end_layout
+The `ar.com.oxen.nibiru.mobile.core.api.event` package provides an unified interface for accessing an [EventBus](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobile/core/api/event/EventBus.java).
 
-\begin_layout Subsubsection
-Event handling
-\end_layout
+Due to platform limitations, Events are identified by its ID (instead of using the class, as usual). They are represented by [Event](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobile/core/api/event/Event.java) interface.
 
-\begin_layout Standard
-The ar.com.oxen.nibiru.mobile.core.api.event package provides an unified interface
- for accessing an EventBus:
-\end_layout
+Also, an Event can have parameters (Configurable interface). Together with EventBus, you can fire Events using DSL-like method chaining:
 
-\begin_layout Standard
-\begin_inset ERT
-status open
+	...
+	eventBus.createEvent("showAlert")
+			.addParameter("message", message)
+			.fire();  
+	...
 
-\begin_layout Plain Layout
+The [EventHandler](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobile/core/api/event/EventHandler.java) interface is also standardized.
 
-
-\backslash
-lstinputlisting{../ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobi
-le/core/api/event/EventBus.java}
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-Due to platform limitations, Events are identified by its ID (instead of
- using the class, as usual).
- They are represented by this this interface:
-\end_layout
-
-\begin_layout Standard
-\begin_inset ERT
-status open
-
-\begin_layout Plain Layout
-
-
-\backslash
-lstinputlisting{../ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobi
-le/core/api/event/Event.java}
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-Also, an Event can have parameters (Configurable interface).
- Together with EventBus, you can fire Events using DSL-like method chaining:
-\end_layout
-
-\begin_layout Standard
-\begin_inset listings
-inline false
-status open
-
-\begin_layout Plain Layout
-
-...
-\end_layout
-
-\begin_layout Plain Layout
-
-eventBus.createEvent("showAlert")
-\end_layout
-
-\begin_layout Plain Layout
-
-		.addParameter("message", message)
-\end_layout
-
-\begin_layout Plain Layout
-
-		.fire();  
-\end_layout
-
-\begin_layout Plain Layout
-
-...
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-The EventHandler interface is also standardized:
-\end_layout
-
-\begin_layout Standard
-\begin_inset ERT
-status open
-
-\begin_layout Plain Layout
-
-
-\backslash
-lstinputlisting{../ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobi
-le/core/api/event/EventHandler.java}
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Subsubsection
-HTTP requests
+###HTTP requests
 \end_layout
 
 \begin_layout Standard
