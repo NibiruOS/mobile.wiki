@@ -82,7 +82,7 @@ There are interfaces which don't fit well into any of the above categories. They
 
 The [Configurable](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobile/core/api/common/Configurable.java) interface represent anything that can have parameters. [BaseConfigurable](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobile/core/impl/common/BaseConfigurable.java) provides a base implementation for configurables.
 
-Meanwhile, [Identifiable](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/ar/com/oxen/nibiru/mobile/core/api/common/Identifiable.java) represents anything that has an identifier.
+Meanwhile, [Identifiable](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobile/core/api/common/Identifiable.java) represents anything that has an identifier.
 
 ## Unified API components
 \end_layout
