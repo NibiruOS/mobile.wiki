@@ -5,8 +5,7 @@ The `ar.com.oxen.nibiru.mobile.core` project contains common classes: unified AP
 ### Application
 The `ar.com.oxen.nibiru.mobile.core.api.app` package contains interfaces related to app setup.
 
-The [Bootstrap](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobi
-le/core/api/app/Bootstrap.java) interface represents the steps which are neccessary in order to start the application on a given platform.
+The [Bootstrap](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobile/core/api/app/Bootstrap.java) interface represents the steps which are neccessary in order to start the application on a given platform.
 
 \begin_layout Standard
 To put it in another way, there are specific bootstrap for Android, GWT,
