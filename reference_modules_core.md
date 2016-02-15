@@ -1,47 +1,12 @@
 # Core
-\end_layout
+The `ar.com.oxen.nibiru.mobile.core` project contains common classes: unified API and generic components. These classes are arranged into different packages, which are explained in the following sections.
 
-\begin_layout Standard
-The ar.com.oxen.nibiru.mobile.core project contains common classes: unified API
- and generic components.
- These classes are arranged into different packages, which are explained
- in the following sections.
-\end_layout
+## Generic cross components
+### Application
+The `ar.com.oxen.nibiru.mobile.core.api.app` package contains interfaces related to app setup.
 
-\begin_layout Subsection
-Generic cross components
-\end_layout
-
-\begin_layout Subsubsection
-Application
-\end_layout
-
-\begin_layout Standard
-The ar.com.oxen.nibiru.mobile.core.api.app package contains interfaces related
- to app setup.
-\end_layout
-
-\begin_layout Standard
-The Bootstrap interface represents the steps which are neccessary in order
- to start the application on a given platform.
-\end_layout
-
-\begin_layout Standard
-\begin_inset ERT
-status open
-
-\begin_layout Plain Layout
-
-
-\backslash
-lstinputlisting{../ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobi
-le/core/api/app/Bootstrap.java}
-\end_layout
-
-\end_inset
-
-
-\end_layout
+The [Bootstrap](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobi
+le/core/api/app/Bootstrap.java) interface represents the steps which are neccessary in order to start the application on a given platform.
 
 \begin_layout Standard
 To put it in another way, there are specific bootstrap for Android, GWT,
