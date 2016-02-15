@@ -100,180 +100,29 @@ Also, an Event can have parameters (Configurable interface). Together with Event
 The [EventHandler](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobile/core/api/event/EventHandler.java) interface is also standardized.
 
 ###HTTP requests
-\end_layout
+The `ar.com.oxen.nibiru.mobile.core.api.http` package provides interfaces for posting HTTP messages in an unified way.
 
-\begin_layout Standard
-The ar.com.oxen.nibiru.mobile.core.api.http package provides interfaces for posting
- HTTP messages in an unified way.
-\end_layout
+The [HttpManager](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobile/core/api/http/HttpManager.java) allows sending this kind of messages. (currently, only POST is needed). It receives a [HttpCallback](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobile/core/api/http/HttpCallback.java) which must supply methods for creating the request data and parsing the HTTP response. This way, message creation is decoupled from HTTP messaging implementation.
 
-\begin_layout Standard
-The HttpManager allows sending this kind of messages:
-\end_layout
+### Object serialization
+When sending an object across the network, some kind of serialization is needed. For example, you could convert the object into a JSON or a XML stream. The package `ar.com.oxen.nibiru.mobile.core.api.serializer` provides the [Serializer](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobile/core/api/serializer/Serializer.java) interface, which abstracts such process.
 
-\begin_layout Standard
-\begin_inset ERT
-status open
+### Remote services
+Remote services are also abstracted. They are represented by the [RemoteService](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobile/core/api/service/RemoteService.java) interface form `ar.com.oxen.nibiru.mobile.core.api.service` package.
 
-\begin_layout Plain Layout
+Remote service implementation is responsible for building the message body. The `ar.com.oxen.nibiru.mobile.core.impl.service` includes some common implementations:
 
+* [JsonRpcService](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobile/core/impl/service/JsonRpcService.java), for [JSON-RPC](http://json-rpc.org)
+* [RestService](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobile/core/impl/service/RestService.java), for REST-like messages (a simple POST using the URL for the method name).
 
-\backslash
-lstinputlisting{../ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobi
-le/core/api/http/HttpManager.java}
-\end_layout
+Both implementations rely on [HttpManager](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobile/core/api/http/HttpManager.java).
 
-\end_inset
+### User interface
+The `ar.com.oxen.nibiru.mobile.core.api.ui` package includes interfaces for manipulating user interface. At this level, just an [AlertManager](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobile/core/api/ui/AlertManager.java) is provided. It allows showing messages to the user.
 
-
-\end_layout
-
-\begin_layout Standard
-(currently, only POST is needed).
- It receives a HttpCallback:
-\end_layout
-
-\begin_layout Standard
-\begin_inset ERT
-status open
-
-\begin_layout Plain Layout
-
-
-\backslash
-lstinputlisting{../ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobi
-le/core/api/http/HttpCallback.java}
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-which mus supply methods for creating the request data and parsing the HTTP
- response.
-\end_layout
-
-\begin_layout Standard
-This way, message creation is decoupled from HTTP messaging implementation.
-\end_layout
-
-\begin_layout Subsubsection
-Object serialization
-\end_layout
-
-\begin_layout Standard
-When sending an object across the network, some kind of serialization is
- needed.
- For example, you could convert the object into a JSON or a XML stream.
- The package ar.com.oxen.nibiru.mobile.core.api.serializer provides the Serializer
- interface, which abstracts such process:
-\end_layout
-
-\begin_layout Standard
-\begin_inset ERT
-status open
-
-\begin_layout Plain Layout
-
-
-\backslash
-lstinputlisting{../ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobi
-le/core/api/serializer/Serializer.java}
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Subsubsection
-Remote services
-\end_layout
-
-\begin_layout Standard
-Remote services are also abstracted.
- They are represented by the RemoteService interface form ar.com.oxen.nibiru.mobile.c
-ore.api.service package:
-\end_layout
-
-\begin_layout Standard
-\begin_inset ERT
-status open
-
-\begin_layout Plain Layout
-
-
-\backslash
-lstinputlisting{../ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobi
-le/core/api/service/RemoteService.java}
-\end_layout
-
-\end_inset
-
-Remote service implementation is responsible for building the message body.
- The ar.com.oxen.nibiru.mobile.core.impl.service includes some common implementations:
-\end_layout
-
-\begin_layout Itemize
-JsonRpcService, for 
-\begin_inset CommandInset href
-LatexCommand href
-name "JSON-RPC"
-target "http://json-rpc.org/"
-
-\end_inset
-
- messages.
-\end_layout
-
-\begin_layout Itemize
-RestService, for REST-like messages (a simple POST using the URL for the
- method name).
-\end_layout
-
-\begin_layout Standard
-Both implementations rely on HttpManager.
-\end_layout
-
-\begin_layout Subsubsection
-User interface
-\end_layout
-
-\begin_layout Standard
-The ar.com.oxen.nibiru.mobile.core.api.ui package includes interfaces for manipulating
- user interface.
- At this level, just an AlertManager is provided:
-\end_layout
-
-\begin_layout Standard
-\begin_inset ERT
-status open
-
-\begin_layout Plain Layout
-
-
-\backslash
-lstinputlisting{../ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobi
-le/core/api/ui/AlertManager.java}
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-It allows showing messages to the user.
-\end_layout
-
-\begin_layout Standard
 The remaining functionality is included in different subpackages.
-\end_layout
 
-\begin_layout Paragraph
-Place management
+#### Place management
 \end_layout
 
 \begin_layout Standard
