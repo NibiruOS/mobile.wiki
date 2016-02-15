@@ -74,75 +74,17 @@ Such annotations are used when configuring IoC injector for a given application 
 ### Registration handling
 Some components (usually, listeners, handlers, etc.) require some kind of registration. When a component is registered inside another, a good approach is returning an object used for unregistering it in a future.  In order to unify such process, the `ar.com.oxen.nibiru.mobile.core.api.handler` package provides the [HandlerRegistration](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobile/core/api/handler/HandlerRegistration.java) interface.
 
-###Inversion of control
-\end_layout
+### Inversion of control
+The `ar.com.oxen.nibiru.mobile.core.ioc` package provides default Guice-based configuration modules. Specific (RoboGuice for Android and GIN for GWT) configuration modules can be found on platform-specific projects.
 
-\begin_layout Standard
-The ar.com.oxen.nibiru.mobile.core.ioc package provides default Guice-based configurat
-ion modules.
- Specific (RoboGuice for Android and GIN for GWT) configuration modules
- can be found on platform-specific projects.
-\end_layout
+### Common classes
+There are interfaces which don't fit well into any of the above categories. They are stored inside `ar.com.oxen.nibiru.mobile.core.api.common` and `ar.com.oxen.nibiru.mobile.core.impl.common` packages - until we improve the design :).
 
-\begin_layout Subsubsection
-Common classes
-\end_layout
+The [Configurable](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobile/core/api/common/Configurable.java) interface represent anything that can have parameters. [AbstractConfigurable](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobile/core/impl/common/AbstractConfigurable.java) provides a base implementation for configurables.
 
-\begin_layout Standard
-There are interfaces which don't fit well into any of the above categories.
- They are stored inside ar.com.oxen.nibiru.mobile.core.api.common and ar.com.oxen.nibiru.mo
-bile.core.impl.common packages - until we improve the design :).
-\end_layout
+Meanwhile, [Identifiable](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/ar/com/oxen/nibiru/mobile/core/api/common/Identifiable.java) represents anything that has an identifier.
 
-\begin_layout Standard
-The Configurable interface represent anything that can have parameters:
-\end_layout
-
-\begin_layout Standard
-\begin_inset ERT
-status open
-
-\begin_layout Plain Layout
-
-
-\backslash
-lstinputlisting{../ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobi
-le/core/api/common/Configurable.java}
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-ar.com.oxen.nibiru.mobile.core.impl.common.AbstractConfigurable provides a base
- implementation for configurables.
-\end_layout
-
-\begin_layout Standard
-Meanwhile, Identifiable represents anything that has an identifier:
-\end_layout
-
-\begin_layout Standard
-\begin_inset ERT
-status open
-
-\begin_layout Plain Layout
-
-
-\backslash
-lstinputlisting{../ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobi
-le/core/api/common/Identifiable.java}
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Subsection
-Unified API components
+## Unified API components
 \end_layout
 
 \begin_layout Subsubsection
