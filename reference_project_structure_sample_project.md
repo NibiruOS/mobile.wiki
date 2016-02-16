@@ -27,13 +27,14 @@ Some packaging issues must be taken into account:
   * A Module.gwt.xml file, with proper configuraiton for source paths.
   * Java source files.
 
-###Platform modules
+### Platform modules
 Platform specific modules will depend on application module and on Nibiru Mobile platform-specific module. Such modules typically will inlcude:
 * Classes for configuring dependency injection.
 * View components, in order to implement presenter displays.
 * Any platform-specific file or class required for proper application operation.
 
-**Android**: Android modules will depend on application module and on `ar.com.oxen.nibiru.mobile.android` module.
+#### Android
+Android modules will depend on application module and on `ar.com.oxen.nibiru.mobile.android` module.
 Android specific components can be set up as follows:
 * In the AndroidManifest.xml file declare the `ar.com.oxen.nibiru.mobile.android.app.BootstrapActivity` as launcher. For each presenter, you must declare a `ar.com.oxen.nibiru.mobile.android.ui.mvp.PresenterActivity`. The action name must match {app package name}.place.{place name}.
 * Dependency injection is configured using [Guice](http://code.google.com/p/google-guice), so you must just write a com.google.inject.AbstractModule subclass for each module. Since [RoboGuice](https://github.com/roboguice/roboguice) is the framework which startups Guice, you must declare a string array resource called `roboguice_modules`, which indicates what modules must be used (check the roboguice.xml file in the sample).
@@ -42,7 +43,8 @@ Android specific components can be set up as follows:
 * [Jackson](http://jackson.codehaus.org) JSON serialization is configured using an org.codehaus.jackson.map.ObjectMapper
  instance.  If you need yo customize serialization, you can write a `javax.inject.Provider<ObjectMapper>` for this class.
 
-**GWT**: GWT modules have more options on the UI layer.  Usually, you will choose an UI implementation for your application (however, since they are HTML-based, you can mix UI technologies.
+#### GWT
+GWT modules have more options on the UI layer.  Usually, you will choose an UI implementation for your application (however, since they are HTML-based, you can mix UI technologies.
 
 The following modules are provided for different UI technologies support:
 * `ar.com.oxen.nibiru.mobile.gwt`: For generic GWT components and cross technologies (such as GWT-PhoneGap, GWT-Mobile-Persistence, etc.).
