@@ -1,25 +1,10 @@
 # Android
-\end_layout
+## Generic cross components
+### Application
+No platform-specific bootstrap is required, so the only action made by [AndroidBootstrap](../raw/master/main/ar.com.oxen.nibiru.mobile.android/src/main/java/ar/com/oxen/nibiru/mobile/android/app/AndroidBootstrap .java) is calling the application entry point.
 
-\begin_layout Subsection
-Generic cross components
-\end_layout
+Application startup is performed by [BootstrapActivity](../raw/master/main/ar.com.oxen.nibiru.mobile.android/src/main/java/ar/com/oxen/nibiru/mobile/android/app/BootstrapActivity.java). You must configure this activity in the `AndroidManifest.xml` file as launcher activity.
 
-\begin_layout Subsubsection
-Application
-\end_layout
-
-\begin_layout Standard
-No platform-specific bootstrap is required, so the only action made by ar.com.oxen.
-nibiru.mobile.android.app.AndroidBootstrap is calling the application entry
- point.
-\end_layout
-
-\begin_layout Standard
-Application startup is performed by ar.com.oxen.nibiru.mobile.android.app.BootstrapActi
-vity.
- You must configure this activity in the AndroidManifest.xml file as launcher
- activity.
 \end_layout
 
 \begin_layout Subsubsection
