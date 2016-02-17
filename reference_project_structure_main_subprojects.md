@@ -5,6 +5,7 @@ The structure for Nibiru Mobile project is arranged in an hierarchical way. In t
 * `ar.com.oxen.nibiru.mobile.android`
 * `ar.com.oxen.nibiru.mobile.gwt`
 * `ar.com.oxen.nibiru.mobile.ios`
+* `ar.com.oxen.nibiru.mobile.java`
 * `ar.com.oxen.nibiru.mobile.mgwt`
 * `ar.com.oxen.nibiru.mobile.vaadin`
 * `ar.com.oxen.nibiru.mobile.wp`
