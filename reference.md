@@ -13,15 +13,19 @@
 7. [Android](./reference_modules_android)
 8. [GWT](./reference_modules_gwt)
 9. [iOS](./reference_modules_ios)
+10. [Vaadin](./reference_modules_vaadin)
 10. [Windows Phone](./reference_modules_ios)
+10. [Java](./reference_modules_java)
 
 ## Deployment
 11. [HTML](./reference_deployment_html)
 12. [Android](./reference_deployment_android)
-13. [iOS](./reference_deployment_ios)
-14. [Windows Phone](./reference_deployment_windows_phone)
 15. [Firefox OS](./reference_deployment_firefox_os)
+13. [iOS](./reference_deployment_ios)
+14. [Vaadin](./reference_deployment_vaadin)
+14. [Windows Phone](./reference_deployment_windows_phone)
 
 ## Commercial
 16. [Artwork](./reference_commercial_artwork)
+16. [Comparative](./reference_commercial_comparative)
 17. [License](./reference_commercial_license)
