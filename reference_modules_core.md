@@ -143,7 +143,7 @@ As seen on the example, there is an enumeration with identifiers for common plac
 The `ar.com.oxen.nibiru.mobile.core.api.ui.mvp` package provides interfaces for abstracting different implementations for 
 [MVP](http://martinfowler.com/eaaDev/PassiveScreen.html) pattern.
 
-Under this pattern, the UI logic is contained into a [Presenter](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobile/core/api/ui/mvp/Presenter.java)which holds a reference to a [View](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobile/core/api/ui/mvp/View.java).
+Under this pattern, the UI logic is contained into a [Presenter](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobile/core/api/ui/mvp/Presenter.java) which holds a reference to a [View](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobile/core/api/ui/mvp/View.java).
 
 The view shouldn't contain logic. Its responsibilities should be limited to showing data (including international
 ization) and firing events. This way, views can be easily replaced when changing the platform, while presenter keeps unchanged. This approach also allows taking advantage of native view capabilities.
