@@ -72,7 +72,7 @@ The `ar.com.oxen.nibiru.mobile.core.api.config` package contains annotations use
 Such annotations are used when configuring IoC injector for a given application (see example code).
 
 ### Inversion of control
-The `ar.com.oxen.nibiru.mobile.core.ioc` package provides default Guice-based configuration modules. Specific (RoboGuice for Android and GIN for GWT) configuration modules can be found on platform-specific projects.
+The `ar.com.oxen.nibiru.mobile.core.ioc` package provides default Guice-based configuration modules. Specific (RoboGuice for Android, GIN for GWT and plain Guice for iOS/Vaadin) configuration modules can be found on platform-specific projects.
 
 ### Common classes
 There are interfaces which don't fit well into any of the above categories. They are stored inside `ar.com.oxen.nibiru.mobile.core.api.common` and `ar.com.oxen.nibiru.mobile.core.impl.common` packages - until we improve the design :).
