@@ -2,7 +2,7 @@
 This section explains architectural decisions.
 
 ## High-level diagram
-![](../raw/master/main/docs/architecture.png)
+![](../raw/develop/main/docs/architecture.png)
 
 ## Portable development
 Nibiru Mobile provides a high degree of portability among differents platforms. It is not focused on developing 100% portable apps. Instead, it aims to make easy cross-platform development reusing most of the components.
