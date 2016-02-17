@@ -30,3 +30,10 @@ At each platform, specific frameworks such as [Guice](https://github.com/google/
 The model used for the presentation layer is the MVP pattern, under its [passive view](http://martinfowler.com/eaaDev/PassiveScreen.html) variant. This allows the presenters to be decoupled from each other by an event  bus and also to be decoupled from view implementation. Google also makes a good description of this [pattern](http://code.google.com/intl/es-419/webtoolkit/articles/mvp-architecture.html).
 
 Also, the concept of abstracting the view was taken a step further, creating abstractions for common components. Thus, the user can choose creating a generic view or creating a view using the particular advantages of a specific technology.
+
+## AAJ UI
+Up to Nibiru Mobile 0.3, some interfaces for abstracting UI components were defined. The followed the same desing principle as GWT (TakesValue, HasValue, HasClikcHandler, etc.).
+
+Nibiru Mobile 0.4 removes all these interfaces in favor of using [AAJ UI](https://github.com/AAJTechnologies/ui). [AAJ UI](https://github.com/AAJTechnologies/ui) is a more comprehensive solution, which aims to allowing building generic, platform independent UIs using a Domain Specific Language (DSL). The Nibiru Mobile interfaces were removed to avoid redundancy.
+
+
