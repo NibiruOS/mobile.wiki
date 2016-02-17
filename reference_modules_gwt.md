@@ -23,47 +23,16 @@ On `ar.com.oxen.nibiru.mobile.mgwt` module, the `ar.com.oxen.nibiru.mobile.mgwt.
 
 ## Unified API components
 ### Event handling
+GWT event handling is implemented using a wrapper for `com.google.web.bindery.event.shared.EventBus`. This adapter ([GwtEventBus](../raw/master/main/ar.com.oxen.nibiru.mobile.gwt/src/main/java/ar/com/oxen/nibiru/mobile/gwt/event/GwtEventBus.java)) and simple event/event handler implementations ([SimpleEvent](../raw/master/main/ar.com.oxen.nibiru.mobile.gwt/src/main/java/ar/com/oxen/nibiru/mobile/gwt/event/SimpleEvent.java) and [SimpleEventHandler](../raw/master/main/ar.com.oxen.nibiru.mobile.gwt/src/main/java/ar/com/oxen/nibiru/mobile/gwt/event/SimpleEventHandler.java)) can be found at the `ar.com.oxen.nibiru.mobile.gwt.event` package.
 \end_layout
 
-\begin_layout Standard
-GWT event handling is implemented using a wrapper for com.google.web.bindery.event.sh
-ared.EventBus.
- This adapter and simple event/event handler implementations can be found
- at the ar.com.oxen.nibiru.mobile.gwt.event package.
-\end_layout
+### HTTP requests
+The `com.google.gwt.http.client.RequestBuilder` class is used in order to perform HTTP requests. The adapter to Nibiru Mobile API is located at the `ar.com.oxen.nibiru.mobile.gwt.http` package. Its name is [RequestBuilderHttpManager](../raw/master/main/ar.com.oxen.nibiru.mobile.gwt/src/main/java/ar/com/oxen/nibiru/mobile/gwt/http/RequestBuilderHttpManager.java).
 
-\begin_layout Subsubsection
-HTTP requests
-\end_layout
+### Object serialization
+The package `ar.com.oxen.nibiru.mobile.gwt.serializer` contains GWT implementation for JSON serialization: [AutoBeanSerializer](../raw/master/main/ar.com.oxen.nibiru.mobile.gwt/src/main/java/ar/com/oxen/nibiru/mobile/gwt/serializer/AutoBeanSerializer.java). It is based in [AutoBeans](http://www.gwtproject.org/doc/latest/DevGuideAutoBeans.html) technology, included in GWT.
 
-\begin_layout Standard
-The com.google.gwt.http.client.RequestBuilder class is used in order to perform
- HTTP request.
- The adapter to Nibiru Mobile API is located at the ar.com.oxen.nibiru.mobile.gwt.http
- package.
- Its name is RequestBuilderHttpManager.
-\end_layout
-
-\begin_layout Subsubsection
-Object serialization
-\end_layout
-
-\begin_layout Standard
-The package ar.com.oxen.nibiru.mobile.gwt.serializer contains GWT implementation
- for JSON serialization: AutoBeanSerializer.
- It is based in 
-\begin_inset CommandInset href
-LatexCommand href
-name "AutoBeans"
-target "http://code.google.com/p/google-web-toolkit/wiki/AutoBean"
-
-\end_inset
-
- technology, included in GWT.
-\end_layout
-
-\begin_layout Subsubsection
-User interface
+### User interface
 \end_layout
 
 \begin_layout Standard
@@ -83,7 +52,7 @@ rt().
 \end_layout
 
 \begin_layout Paragraph
-Place management
+#### Place management
 \end_layout
 
 \begin_layout Standard
@@ -126,7 +95,7 @@ ui.ui.place package.
 \end_layout
 
 \begin_layout Paragraph
-Model-View-Presenter pattern
+#### Model-View-Presenter pattern
 \end_layout
 
 \begin_layout Standard
@@ -198,7 +167,7 @@ vp package.
 \end_layout
 
 \begin_layout Subsubsection
-User preferences
+### User preferences
 \end_layout
 
 \begin_layout Standard
@@ -208,7 +177,7 @@ The ar.com.oxen.nibiru.mobile.gwt.preferences package contains a cookie-based
 \end_layout
 
 \begin_layout Subsubsection
-Geolocation
+### Geolocation
 \end_layout
 
 \begin_layout Standard
