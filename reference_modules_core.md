@@ -71,9 +71,6 @@ The `ar.com.oxen.nibiru.mobile.core.api.config` package contains annotations use
 
 Such annotations are used when configuring IoC injector for a given application (see example code).
 
-### Registration handling
-Some components (usually, listeners, handlers, etc.) require some kind of registration. When a component is registered inside another, a good approach is returning an object used for unregistering it in a future.  In order to unify such process, the `ar.com.oxen.nibiru.mobile.core.api.handler` package provides the [HandlerRegistration](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobile/core/api/handler/HandlerRegistration.java) interface.
-
 ### Inversion of control
 The `ar.com.oxen.nibiru.mobile.core.ioc` package provides default Guice-based configuration modules. Specific (RoboGuice for Android and GIN for GWT) configuration modules can be found on platform-specific projects.
 
@@ -99,7 +96,7 @@ Also, an Event can have parameters (Configurable interface). Together with Event
 
 The [EventHandler](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobile/core/api/event/EventHandler.java) interface is also standardized.
 
-###HTTP requests
+### HTTP requests
 The `ar.com.oxen.nibiru.mobile.core.api.http` package provides interfaces for posting HTTP messages in an unified way.
 
 The [HttpManager](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobile/core/api/http/HttpManager.java) allows sending this kind of messages. (currently, only POST is needed). It receives a [HttpCallback](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobile/core/api/http/HttpCallback.java) which must supply methods for creating the request data and parsing the HTTP response. This way, message creation is decoupled from HTTP messaging implementation.
@@ -118,7 +115,10 @@ Remote service implementation is responsible for building the message body. The 
 Both implementations rely on [HttpManager](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobile/core/api/http/HttpManager.java).
 
 ### User interface
-The `ar.com.oxen.nibiru.mobile.core.api.ui` package includes interfaces for manipulating user interface. At this level, just an [AlertManager](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobile/core/api/ui/AlertManager.java) is provided. It allows showing messages to the user.
+The `ar.com.oxen.nibiru.mobile.core.api.ui` package includes interfaces for manipulating user interface. At this level, 2 interfaces are provided:
+
+* [AlertManager](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobile/core/api/ui/AlertManager.java): It allows showing messages to the user.
+* [Looper](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobile/core/api/ui/Looper.java): The looper allows posting events on the UI thread. You tipically won't need to use it directly. Service classes use it to process the response from the server, since the HTTP call runs on a different thread.
 
 The remaining functionality is included in different subpackages.
 
@@ -164,7 +164,7 @@ Inside a presenter which extends [BasePresenter](../raw/master/main/ar.com.oxen.
 	});
 	...
 
-User preferences
+### User preferences
 A simple API for storing user preferences can be found at `ar.com.oxen.nibiru.mobile.core.api.preferences` package. The [Preferences](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobile/core/api/preferences/Preferences.java) interface allows accessing the preferences. It extends `Configurable`, so preference data can be loaded or stored using its methods.
 
 The `ar.com.oxen.nibiru.mobile.core.impl.preferences` package provides a base class for implementing preferences, [AbstractPreferences](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobile/core/impl/preferences/AbstractPreferences.java) which provides useful functionality such as data conversion.
