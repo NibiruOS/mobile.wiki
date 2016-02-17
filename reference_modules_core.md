@@ -152,7 +152,9 @@ When navigating to a specific place, a presenter for handling such place must be
 
 The `ar.com.oxen.nibiru.mobile.core.impl.mvp` package provides base implementations for both, `PresenterMapper` and `Presenter`.
 
-The [BasePresenterMapper](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobile/core/impl/mvp/BasePresenterMapper.java) includes an inner class, `Cbk`, which allows an easy creation of callbacks. It injects the `AlertManager` automatically into the callback.
+Base class for `PresenterMapper` is [BasePresenterMapper](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobile/core/impl/mvp/BasePresenterMapper.java).
+
+The [BasePresenter](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobile/core/impl/mvp/BasePresenter.java) includes an inner class, `Cbk`, which allows an easy creation of callbacks. It injects the `AlertManager` automatically into the callback.
 
 Inside a presenter which extends [BasePresenter](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobile/core/impl/mvp/BasePresenter.java), you can simply could run something like this:
 
