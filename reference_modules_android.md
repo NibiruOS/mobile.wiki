@@ -31,11 +31,6 @@ Event bus listening is implemented using `android.content.BroadcastReceiver`. Ev
 ### User interface
 User interface is divided into many packages, just like at the core module. The `ar.com.oxen.nibiru.mobile.android.ui` contains a `android.widget.Toast` based implementation for [AlertManager](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobile/core/api/ui/AlertManager.java).
 
-#### i18n
-The `ar.com.oxen.nibiru.mobile.android.ui.i18n` contains classes used for internationalization.
-
-The [MessageInvocationHandler](../raw/master/main/ar.com.oxen.nibiru.mobile.android/src/main/java/ar/com/oxen/nibiru/mobile/android/ui/i18n/MessageInvocationHandler.java) class is used, in conjuntion with a Java proxy, in order to read messages from a resource bundle according to method name. This way, interfaces for i18n messages can be used on both, GWT and Android. This approach unifies both models.
-
 #### Place management
 Places are handled using `android.content.Intent` instances. Inside the `ar.com.oxen.nibiru.mobile.android.ui.place` package, the [IntentPlace](../raw/master/main/ar.com.oxen.nibiru.mobile.android/src/main/java/ar/com/oxen/nibiru/mobile/android/ui/place/IntentPlace.java) class wraps an intent inside a Nibiru Mobile place, while the [IntentPlaceManager](../raw/master/main/ar.com.oxen.nibiru.mobile.android/src/main/java/ar/com/oxen/nibiru/mobile/android/ui/place/IntentPlaceManager.java) implements a place manager which creates `IntentPlace` instances. `IntentPlace` just fires an intent. 
 
