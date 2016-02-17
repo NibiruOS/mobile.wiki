@@ -28,12 +28,6 @@ The `ar.com.oxen.nibiru.mobile.android.ioc` package contains many Guice modules 
 ### Event handling
 Event bus listening is implemented using `android.content.BroadcastReceiver`. Events are thrown using `android.content.Intent` instances. The `ar.com.oxen.nibiru.mobile.android.event` package contains such implementations.
 
-### HTTP requests
-HTTP requests are implemented using [Apache HTTP Components](http://hc.apache.org), which are included in Android platform.  Such implementation can be found on `ar.com.oxen.nibiru.mobile.android.http` package.
-
-### Object serialization
-JSON serialization is provided using [Jackson](http://jackson.codehaus.org) processor. The `ar.com.oxen.nibiru.mobile.android.serializer` package contains this implementation. JSON serialization is configured using an `org.codehaus.jackson.map.ObjectMapper` instance. If you need yo customize serialization, you can write a `javax.inject.Provider<ObjectMapper>` for this class.
-
 ### User interface
 User interface is divided into many packages, just like at the core module. The `ar.com.oxen.nibiru.mobile.android.ui` contains a `android.widget.Toast` based implementation for [AlertManager](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobile/core/api/ui/AlertManager.java).
 
