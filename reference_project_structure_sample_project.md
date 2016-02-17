@@ -24,7 +24,7 @@ In a typical application, this module will contain:
 
 Some packaging issues must be taken into account:
 * In order to compile from GWT, you must include:
-  * A Module.gwt.xml file, with proper configuraiton for source paths.
+  * A `Module.gwt.xml` file, with proper configuraiton for source paths.
   * Java source files.
 
 ### Platform modules
