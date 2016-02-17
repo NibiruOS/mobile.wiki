@@ -1,199 +1,28 @@
 # GWT
-\end_layout
+## Generic cross components
+### Application
+Due to different options (frameworks, deployment environments, etc.), application setup is a little more complicated on GWT.
 
-\begin_layout Subsection
-Generic cross components
-\end_layout
+For example, some frameworks, such as MGWT, are based on [GWT activities and places](http://www.gwtproject.org/doc/latest/DevGuideMvpActivitiesAndPlaces.html). So, you may choose between using raw GWT activities and places or building you UI using MGWT. The only difference is how the root application widget is created. In order to abstract this, Nibiru Mobile provides the [AppWidgetBootstrap](../raw/master/main/ar.com.oxen.nibiru.mobile.gwt/src/main/java/ar/com/oxen/nibiru/mobile/gwt/app/AppWidgetBootstrap.java).
 
-\begin_layout Subsubsection
-Application
-\end_layout
+The [GwtPlacesBootstrap](../raw/master/main/ar.com.oxen.nibiru.mobile.gwt/src/main/java/ar/com/oxen/nibiru/mobile/gwt/app/GwtPlacesBootstrap.java) class receives an AppWidgetBootstrap and performs GWT places configuration. [GwtAppWidgetBootstrap](../raw/master/main/ar.com.oxen.nibiru.mobile.gwt/src/main/java/ar/com/oxen/nibiru/mobile/gwt/app/GwtAppWidgetBootstrap.java) provides an AppWidgetBootstrap implementation that uses standard GWT widgets. On the `ar.com.oxen.nibiru.mobile.mgwt` module, [MgwtAppWidgetBootstrap](../raw/master/main/ar.com.oxen.nibiru.mobile.mgwt/src/main/java/ar/com/oxen/nibiru/mobile/mgwt/app/MgwtAppWidgetBootstrap.java) class provides a [MGWT](http://www.m-gwt.com)-based widget for place navigation.
 
-\begin_layout Standard
-Due to different options (frameworks, deployment environments, etc.), application
- setup is a little more complicated on GWT.
-\end_layout
+The GwtPlacesBootstrap also receives a [DatabaseBootstrap](../raw/master/main/ar.com.oxen.nibiru.mobile.gwt/src/main/java/ar/com/oxen/nibiru/mobile/gwt/app/DatabaseBootstrap.java) instance which creates the Web SQL database. However, your applicacion may not need/support a local database. Because of this, there is a dummy implementation, explained in the next section.
 
-\begin_layout Standard
-For example, some frameworks, such as MGWT, are based on 
-\begin_inset CommandInset href
-LatexCommand href
-name "GWT activities and places"
-target "https://developers.google.com/web-toolkit/doc/latest/DevGuideMvpActivitiesAndPlaces"
+### Data access
+The `ar.com.oxen.nibiru.mobile.gwt.data` package contains components for accessing Web SQL database. The technologies used for this purpose are [GwtMobile-Persistence](https://github.com/dennisjzh/GwtMobile-Persistence) and [persistence.js](https://github.com/zefhemel/persistencejs).
 
-\end_inset
+The [GwtMobileDatabaseBootstrap](../raw/master/main/ar.com.oxen.nibiru.mobile.gwt/src/main/java/ar/com/oxen/nibiru/mobile/gwt/data/GwtMobileDatabaseBootstrap.java) class sets up a database using these technologies.
 
-.
- So, you may choose between using raw GWT activities and places or building
- you UI using MGWT.
- The only difference is how the root application widget is created.
- In order to abstract this, Nibiru Mobile provides the AppWidgetBootstrap
- interface:
-\end_layout
+As explained in the previous section, if you aren't going to support Web SQL database (for example if you are targetting browsers that doesn't support this feature), you can use [DummyDatabaseBootstrap](../raw/master/main/ar.com.oxen.nibiru.mobile.gwt/src/main/java/ar/com/oxen/nibiru/mobile/gwt/data/DummyDatabaseBootstrap.java).
 
-\begin_layout Standard
-\begin_inset ERT
-status open
+### Inversion of control
+The `ar.com.oxen.nibiru.mobile.gwt.ioc` contains many GIN modules useful for default configurations. Also, it provides a base interface for creating injectors based on GIN (GwtInjector).
 
-\begin_layout Plain Layout
+On `ar.com.oxen.nibiru.mobile.mgwt` module, the `ar.com.oxen.nibiru.mobile.mgwt.ioc` package provides GIN modules for configuring dependency injection with MGWT.
 
-
-\backslash
-lstinputlisting{../ar.com.oxen.nibiru.mobile.gwt/src/main/java/ar/com/oxen/nibiru/mobil
-e/gwt/app/AppWidgetBootstrap.java}
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-The GwtPlacesBootstrap class receives an AppWidgetBootstrap and performs
- GWT places configuration.
- GwtAppWidgetBootstrap provides an AppWidgetBootstrap implementation that
- uses standard GWT widgets.
- On the ar.com.oxen.nibiru.mobile.mgwt module, the ar.com.oxen.nibiru.mobile.mgwt.app.MgwtAp
-pWidgetBootstrap class provides a 
-\begin_inset CommandInset href
-LatexCommand href
-name "MGWT"
-target "http://www.m-gwt.com/"
-
-\end_inset
-
--based widget for place navigation.
-\end_layout
-
-\begin_layout Standard
-The GwtPlacesBootstrap also receives a DatabaseBootstrap instance:
-\end_layout
-
-\begin_layout Standard
-\begin_inset ERT
-status open
-
-\begin_layout Plain Layout
-
-
-\backslash
-lstinputlisting{../ar.com.oxen.nibiru.mobile.gwt/src/main/java/ar/com/oxen/nibiru/mobil
-e/gwt/app/DatabaseBootstrap.java}
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-which creates the Web SQL database.
- However, your applicacion may not need/support a local database.
- Because of this, there is a dummy implementation, explained in the next
- section.
-\end_layout
-
-\begin_layout Standard
-\begin_inset CommandInset href
-LatexCommand href
-name "SmartGWT mobile"
-target "http://www.smartclient.com/product/smartgwtMobile.jsp"
-
-\end_inset
-
-has a different approach.
- It is not based on GWT activities and places, so it has its own bootstrap:
- ar.com.oxen.nibiru.mobile.smartgwt.app.SmartGwtBootstrap.
- However, it still receives a DatabaseBootstrap in order to initialize the
- database.
-\end_layout
-
-\begin_layout Standard
-\begin_inset CommandInset href
-LatexCommand href
-name "Kendo UI"
-target "http://www.kendoui.com/mobile.aspx"
-
-\end_inset
-
-performs navigation between views defined in the same HTML page (you can
- navigate to external pages, but not to dynamically generated views on the
- same page).
- The Kendo UI module (still experimental) provides bootstrap classes which
- creates all the views on the startup and adds them to the host page.
- They are placed on ar.com.oxen.nibiru.mobile.kendoui.app package.
-\end_layout
-
-\begin_layout Subsubsection
-Data access
-\end_layout
-
-\begin_layout Standard
-The ar.com.oxen.nibiru.mobile.gwt.data package contains components for accessing
- Web SQL database.
- The technologies used for this purpose are 
-\begin_inset CommandInset href
-LatexCommand href
-name "GwtMobile-Persistence"
-target "https://github.com/dennisjzh/GwtMobile-Persistence"
-
-\end_inset
-
- and 
-\begin_inset CommandInset href
-LatexCommand href
-name "persistence.js"
-target "https://github.com/zefhemel/persistencejs"
-
-\end_inset
-
-.
- The GwtMobileDatabaseBootstrap sets up a database using these technologies.
-\end_layout
-
-\begin_layout Standard
-As explained in the previous section, if you aren't going to support Web
- SQL database (for example if you are targetting browsers that doesn't support
- this feature), you can use DummyDatabaseBootstrap.
-\end_layout
-
-\begin_layout Subsubsection
-Registration handling
-\end_layout
-
-\begin_layout Standard
-Since GWT API provides a com.google.web.bindery.event.shared.HandlerRegistration
- class for un-registering handlers, the framework provides a ar.com.oxen.nibiru.mobi
-le.gwt.handler.HandlerRegistrationAdapter which adapts to the Nibiru Mobile
- API.
-\end_layout
-
-\begin_layout Subsubsection
-Inversion of control
-\end_layout
-
-\begin_layout Standard
-The ar.com.oxen.nibiru.mobile.gwt.ioc contains many GIN modules useful for default
- configurations.
- Also, it provides a base interface for creating injectors based on GIN
- (GwtInjector).
-\end_layout
-
-\begin_layout Standard
-On ar.com.oxen.nibiru.mobile.mgwt module, the ar.com.oxen.nibiru.mobile.mgwt.ioc package
- provides GIN modules for configuring dependency injection with MGWT.
- Similary, the ar.com.oxen.nibiru.mobile.smartgwt module contains such modules
- in the ar.com.oxen.nibiru.mobile.smartgwt.ioc package.
- The same applies for ar.com.oxen.nibiru.mobile.kendoui with the ar.com.oxen.nibiru.mobil
-e.kendoui.ioc package.
-\end_layout
-
-\begin_layout Subsection
-Unified API components
-\end_layout
-
-\begin_layout Subsubsection
-Event handling
+## Unified API components
+### Event handling
 \end_layout
 
 \begin_layout Standard
