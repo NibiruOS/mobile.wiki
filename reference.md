@@ -10,12 +10,12 @@
 
 ## Modules
 6. [Core](./reference_modules_core)
+6. [Java](./reference_modules_java)
 7. [Android](./reference_modules_android)
 8. [GWT](./reference_modules_gwt)
 9. [iOS](./reference_modules_ios)
 10. [Vaadin](./reference_modules_vaadin)
 10. [Windows Phone](./reference_modules_ios)
-10. [Java](./reference_modules_java)
 
 ## Deployment
 11. [HTML](./reference_deployment_html)
