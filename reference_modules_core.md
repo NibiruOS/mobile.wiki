@@ -82,6 +82,7 @@ The [Configurable](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/ja
 Meanwhile, [Identifiable](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobile/core/api/common/Identifiable.java) represents anything that has an identifier.
 
 ## Unified API components
+### Event handling
 The `ar.com.oxen.nibiru.mobile.core.api.event` package provides an unified interface for accessing an [EventBus](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobile/core/api/event/EventBus.java).
 
 Due to platform limitations, Events are identified by its ID (instead of using the class, as usual). They are represented by [Event](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobile/core/api/event/Event.java) interface.
