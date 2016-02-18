@@ -33,183 +33,31 @@ The `com.google.gwt.http.client.RequestBuilder` class is used in order to perfor
 The package `ar.com.oxen.nibiru.mobile.gwt.serializer` contains GWT implementation for JSON serialization: [AutoBeanSerializer](../raw/master/main/ar.com.oxen.nibiru.mobile.gwt/src/main/java/ar/com/oxen/nibiru/mobile/gwt/serializer/AutoBeanSerializer.java). It is based in [AutoBeans](http://www.gwtproject.org/doc/latest/DevGuideAutoBeans.html) technology, included in GWT.
 
 ### User interface
-\end_layout
+The `ar.com.oxen.nibiru.mobile.gwt.ui` package contains an alert manager implementation ([GwtAlertManager](../raw/master/main/ar.com.oxen.nibiru.mobile.gwt/src/main/java/ar/com/oxen/nibiru/mobile/gwt/ui/GwtAlertManager.java)) which uses Window.alert() in order to show messages. Also, a [Looper](../raw/master/main/ar.com.oxen.nibiru.mobile.core/src/main/java/ar/com/oxen/nibiru/mobile/core/ui/Looper.java) using `com.google.gwt.core.client.Scheduler` is provided ([SchedulerLooper](../raw/master/main/ar.com.oxen.nibiru.mobile.gwt/src/main/java/ar/com/oxen/nibiru/mobile/gwt/ui/SchedulerLooper.java)).
 
-\begin_layout Standard
-The ar.com.oxen.nibiru.mobile.gwt.ui package contains an alert manager implementation
- (GwtAlertManager) which uses Window.alert() in order to show messages.
-\end_layout
+The `ar.com.oxen.nibiru.mobile.mgwt.ui` from `ar.com.oxen.nibiru.mobile.mgwt` module provides a similar implementation, but using MGWT `com.googlecode.mgwt.ui.client.dialog.Dialogs` ([MgwtAlertManager](../raw/master/main/ar.com.oxen.nibiru.mobile.mgwt/src/main/java/ar/com/oxen/nibiru/mobile/mgwt/ui/MgwtAlertManager.java)).
 
-\begin_layout Standard
-The ar.com.oxen.nibiru.mobile.mgwt.ui from ar.com.oxen.nibiru.mobile.mgwt module provides
- a similar implementation, but using MGWT com.googlecode.mgwt.ui.client.dialog.Dialogs.
-\end_layout
-
-\begin_layout Standard
-SmartGWT mobile has a non-working implementation, so it currently uses Window.ale
-rt().
- It can be found at ar.com.oxen.nibiru.mobile.smartgwt.ui.mvp package.
-\end_layout
-
-\begin_layout Paragraph
 #### Place management
+The `ar.com.oxen.nibiru.mobile.gwt.ui.place` package contains classes that adapt [GWT's activities and places](http://www.gwtproject.org/doc/latest/DevGuideMvpActivitiesAndPlaces.html) to Nibiru Mobile place management API. [GwtPlaceManager](../raw/master/main/ar.com.oxen.nibiru.mobile.gwt/src/main/java/ar/com/oxen/nibiru/mobile/gwt/ui/place/GwtPlaceManager.java) is a place manager implementation that delegates on `com.google.gwt.place.shared.PlaceController` for navigation. It creates [SimplePlace](../raw/master/main/ar.com.oxen.nibiru.mobile.gwt/src/main/java/ar/com/oxen/nibiru/mobile/gwt/ui/place/SimplePlace.java) instances, which just wraps a GWT place.
 \end_layout
 
-\begin_layout Standard
-The ar.com.oxen.nibiru.mobile.gwt.ui.place package contains classes that adapt
- 
-\begin_inset CommandInset href
-LatexCommand href
-name "GWT's activities and places"
-target "https://developers.google.com/web-toolkit/doc/latest/DevGuideMvpActivitiesAndPlaces"
+[DefaultActivityMapper](../raw/master/main/ar.com.oxen.nibiru.mobile.gwt/src/main/java/ar/com/oxen/nibiru/mobile/gwt/ui/place/DefaultActivityMapper.java) and [DefaultPlaceHistoryMapper](../raw/master/main/ar.com.oxen.nibiru.mobile.gwt/src/main/java/ar/com/oxen/nibiru/mobile/gwt/ui/place/DefaultPlaceHistoryMapper.java) provide generic implementations for both, `ActivityMapper[` and `PlaceHistoryMapper`.
 
-\end_inset
+The `ar.com.oxen.nibiru.mobile.mgwt` module provides the [DefaultAnimationMapper](../raw/master/main/ar.com.oxen.nibiru.mobile.mgwt/src/main/java/ar/com/oxen/nibiru/mobile/mgwt/ui/place/DefaultActivityMapper.java) class, which just selects a random animation for place transition.
 
- to Nibiru Mobile place management API.
- GwtPlaceManager is a place manager implementation that delegates on com.google.gw
-t.place.shared.PlaceController for navigation.
- It creates SimplePlace instances, which just wraps a GWT place.
-\end_layout
-
-\begin_layout Standard
-DefaultActivityMapper and DefaultPlaceHistoryMapper provide generic implementati
-ons for both, ActivityMapper and PlaceHistoryMapper.
-\end_layout
-
-\begin_layout Standard
-The ar.com.oxen.nibiru.mobile.mgwt module provides the ar.com.oxen.nibiru.mobile.mgwt.ui.pla
-ce.DefaultAnimationMapper, which just selects a random animation for place
- transition.
-\end_layout
-
-\begin_layout Standard
-On the other hand, SmartGWT Mobile doesn't use activities and places.
- The ar.com.oxen.nibiru.mobile.smartgwt.ui.place package provides com.smartgwt.mobile.clie
-nt.widgets.layout.NavStack based navigation implementations (place and place
- manager).
-\end_layout
-
-\begin_layout Standard
-Kendo UI support for place management can be found at ar.com.oxen.nibiru.mobile.kendo
-ui.ui.place package.
-\end_layout
-
-\begin_layout Paragraph
 #### Model-View-Presenter pattern
-\end_layout
+The `ar.com.oxen.nibiru.mobile.gwt.ui.mvp` package contains classes (API implementations and adapteres) for implementing the MVP pattern.
 
-\begin_layout Standard
-The ar.com.oxen.nibiru.mobile.gwt.ui.mvp package contains classes (API implementations
- and adapteres) for implementing the MVP pattern.
-\end_layout
+The main class is [PresenterActivity](../raw/master/main/ar.com.oxen.nibiru.mobile.gwt/src/main/java/ar/com/oxen/nibiru/mobile/gwt/ui/mvp/PresenterActivity.java), which delegates on the presenter. This activity receives the presenter responsible for executing the logic and the place from DefaultActivityMapper. This class also sets the display widget.
 
-\begin_layout Standard
-The main class is PresenterActivity:
-\end_layout
+Regarding the view, a base class called [BaseGwtView](../raw/master/main/ar.com.oxen.nibiru.mobile.gwt/src/main/java/ar/com/oxen/nibiru/mobile/gwt/ui/mvp/BaseGwtView.java) is provided.
 
-\begin_layout Standard
-\begin_inset ERT
-status open
+On the `ar.com.oxen.nibiru.mobile.mgwt` module, you can find MGWT adapters and base classes for MVP pattern inside the `ar.com.oxen.nibiru.mobile.mgwt.ui.mvp` package.
 
-\begin_layout Plain Layout
-
-
-\backslash
-lstinputlisting{../ar.com.oxen.nibiru.mobile.gwt/src/main/java/ar/com/oxen/nibiru/mobil
-e/gwt/ui/mvp/PresenterActivity.java}
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-which delegates on the presenter.
- This activity receives the presenter responsible for executing the logic
- and the place from DefaultActivityMapper.
- This class also sets the display widget.
-\end_layout
-
-\begin_layout Standard
-Regarding the view, a base class is provided:
-\end_layout
-
-\begin_layout Standard
-\begin_inset ERT
-status open
-
-\begin_layout Plain Layout
-
-
-\backslash
-lstinputlisting{../ar.com.oxen.nibiru.mobile.gwt/src/main/java/ar/com/oxen/nibiru/mobil
-e/gwt/ui/mvp/BaseGwtView.java}
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-On the ar.com.oxen.nibiru.mobile.mgwt module, you can find MGWT adapters and
- base classes for MVP pattern inside the ar.com.oxen.nibiru.mobile.mgwt.ui.mvp
- package.
- In a similar way, the ar.com.oxen.nibiru.mobile.smartgwt.ui.mvp package from ar.com.oxen.
-nibiru.mobile.smartgwt module provides SmartGWT Mobile implementations for
- the same pattern.
-\end_layout
-
-\begin_layout Standard
-Kendo UI support for MVP pattern can be found at ar.com.oxen.nibiru.mobile.kendoui.ui.m
-vp package.
-\end_layout
-
-\begin_layout Subsubsection
 ### User preferences
-\end_layout
+The `ar.com.oxen.nibiru.mobile.gwt.preferences` package contains a cookie-based preferences services ([CookiesPreferences](../raw/master/main/ar.com.oxen.nibiru.mobile.gwt/src/main/java/ar/com/oxen/nibiru/mobile/gwt/preferences/CookiesPreferences.java)). In the future, a Web SQL preferences could be implemented.
 
-\begin_layout Standard
-The ar.com.oxen.nibiru.mobile.gwt.preferences package contains a cookie-based
- preferences services (CookiesPreferences).
- In a future, a Web SQL preferences could be implemented.
-\end_layout
-
-\begin_layout Subsubsection
 ### Geolocation
-\end_layout
+Geolocation (as hardware access in general) is implemented using [Apache Cordova](http://cordova.apache.org) (aka [PhoneGap](http://phonegap.com)). Since this API is JavaScript-based, [GWT-PhoneGap](http://code.google.com/p/gwt-phonegap) is used in order to access it from GWT.
 
-\begin_layout Standard
-Geolocation (as hardware access in general) is implemented using 
-\begin_inset CommandInset href
-LatexCommand href
-name "Apache Cordova"
-target "http://incubator.apache.org/cordova/"
-
-\end_inset
-
- (aka 
-\begin_inset CommandInset href
-LatexCommand href
-name "PhoneGap"
-target "http://phonegap.com/"
-
-\end_inset
-
-).
- Since this API is JavaScript-based, 
-\begin_inset CommandInset href
-LatexCommand href
-name "GWT-PhoneGap"
-target "http://code.google.com/p/gwt-phonegap/"
-
-\end_inset
-
- is used in order to access it from GWT.
-\end_layout
-
-\begin_layout Standard
-Geolocation implementations are found in the ar.com.oxen.nibiru.mobile.gwt.geolocation
- package.
-\end_layout
+Geolocation implementations are found in the `ar.com.oxen.nibiru.mobile.gwt.geolocation` package.
