@@ -1,1 +1,1 @@
-Welcome to the nibirumobile wiki!
+Welcome to the Nibiru Mobile reference documentation!
