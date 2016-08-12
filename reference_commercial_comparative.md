@@ -10,7 +10,7 @@
 |IDE|No|Yes|Yes|No|
 |Pattern-oriented|No|No|No|Yes|
 |Extensible through IoC|No|No|Limited to custom renderers|Yes (all the components)|
-|UI layer|N/A|?|Yes|Using [AAJ UI](https://github.com/AAJTechnologies/ui)|
+|UI layer|N/A|?|Yes|Using [Nibiru UI](https://github.com/AAJTechnologies/ui)|
 |Packaging service|Yes|No|No|No|
 |Testing cloud|No|No|Yes|No|
 |Big codebase/community|Yes|?|Yes|No|
