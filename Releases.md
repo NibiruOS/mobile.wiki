@@ -16,8 +16,8 @@ This section contains information about changes made between different releases.
 
 # 0.4-SNAPSHOT
   * Java 8 lambda support using GWT 2.8 and [Retrolambda](https://github.com/orfjackal/retrolambda)
-  * [AAJ UI](https://github.com/AAJTechnologies/ui) abstraction layer.
-  * [AAJ Model](https://github.com/AAJTechnologies/model) integration.
+  * [Nibiru UI](https://github.com/NibiruOS/ui) abstraction layer.
+  * [Nibiru Model](https://github.com/NibiruOS/model) integration.
   * [Vaadin](https://vaadin.com) support.
   * [MultiOS Engine](https://software.intel.com/en-us/multi-os-engine/) support (instead of [RoboVM](https://robovm.com/)).
   * [Dagger 2](http://google.github.io/dagger/) support (instead of [Guice](https://github.com/google/guice)).
