@@ -31,8 +31,8 @@ The model used for the presentation layer is the MVP pattern, under its [passive
 
 Also, the concept of abstracting the view was taken a step further, creating abstractions for common components. Thus, the user can choose creating a generic view or creating a view using the particular advantages of a specific technology.
 
-## AAJ UI
+## Nibiru UI
 Up to Nibiru Mobile 0.3, some interfaces for abstracting UI components were defined. It used to follow the same desing principle as GWT (`TakesValue`, `HasValue`, `HasClikcHandler`, etc.).
 
-Nibiru Mobile 0.4 removes all these interfaces in favor of using [AAJ UI](https://github.com/AAJTechnologies/ui). [AAJ UI](https://github.com/AAJTechnologies/ui) is a more comprehensive solution, which aims to allowing building generic, platform independent UIs using a Domain Specific Language (DSL). The Nibiru Mobile interfaces were removed to avoid redundancy.
+Nibiru Mobile 0.4 removes all these interfaces in favor of using [Nibiru UI](../../../ui). It is a more comprehensive solution, which aims to allowing building generic, platform independent UIs using a Domain Specific Language (DSL). The Nibiru Mobile interfaces were removed to avoid redundancy.
 
