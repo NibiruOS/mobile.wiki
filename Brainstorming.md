@@ -16,7 +16,7 @@ The objective of this page is discussing ideas for future framework improvements
 Any idea/constructive criticism is welcome!
 
 # In-progress ideas
-  * Adding a UI abstraction layer (using an [abstract model](https://github.com/AAJTechnologies/model) for bindings).
+  * Adding a UI abstraction layer (using an [abstract model](../../model) for bindings).
   * Server-client state synchronization. An object tree update protocol. This could be useful async update (for example, for concurrent edit)
 
 # Implemented ideas
