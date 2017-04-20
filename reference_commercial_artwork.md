@@ -1,6 +1,6 @@
 # Artwork
-## Sample logos
-![](../raw/develop/docs/NIBIRU_MARCA.psd)
+## Logos
+![](../raw/develop/docs/nibiru_logos.png)
 
 ## Sample logo 1
 ![](../raw/develop/docs/nibiru_logo_02.png)
