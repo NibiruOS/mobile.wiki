@@ -7,7 +7,7 @@ This section explains architectural decisions.
 ## Portable development
 Nibiru Mobile provides a high degree of portability among differents platforms. It is not focused on developing 100% portable apps. Instead, it aims to make easy cross-platform development reusing most of the components.
 
-Since [Java](http://www.java.com/en) is the base language (see next section), a common API is provided for both, [Android](http://www.android.com), [GWT](http://www.gwtproject.org) and [iOS](http://www.apple.com/es/ios/) platforms. This way, you can develop both, HTML5 applications (using GWT), native Android apps and native iOS apps (using [RoboVM](https://robovm.com/)). Also, [Vaadin](https://vaadin.com) (a pure Java solution) is supported.
+Since [Java](http://www.java.com/en) is the base language (see next section), a common API is provided for both, [Android](http://www.android.com), [GWT](http://www.gwtproject.org) and [iOS](http://www.apple.com/es/ios/) platforms. This way, you can develop both, HTML5 applications (using GWT), native Android apps and native iOS apps (using [MultiOS Engine](https://multi-os-engine.org/)).
 
 ## Java platform
 [Java](http://www.java.com/en) was chosen because it is currently the most widespread platform within the enterprise applications, in addition to being easily portable to different environments and having many frameworks and libraries.
@@ -24,7 +24,7 @@ In order to decouple each component from the container and other components,
 
 [JSR330](http://www.jcp.org/en/jsr/detail?id=330), a Java standard for dependency injection, is used for configuring components in a framework-agnostic way.
 
-At each platform, specific frameworks such as [Guice](https://github.com/google/guice), [RoboGuice](https://github.com/roboguice/roboguice) or [GIN](http://code.google.com/p/google-gin) are used in order to implement this pattern.
+At each platform, a unique framework ([Dagger 2](https://google.github.io/dagger/)) is used in order to implement this pattern.
 
 ## MVP pattern
 The model used for the presentation layer is the MVP pattern, under its [passive view](http://martinfowler.com/eaaDev/PassiveScreen.html) variant. This allows the presenters to be decoupled from each other by an event  bus and also to be decoupled from view implementation. Google also makes a good description of this [pattern](http://code.google.com/intl/es-419/webtoolkit/articles/mvp-architecture.html).
