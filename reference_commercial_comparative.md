@@ -14,4 +14,4 @@
 |Packaging service|Yes|No|No|No|
 |Testing cloud|No|No|Yes|No|
 |Big codebase/community|Yes|?|Yes|No|
-|License|Apache 2.0|Proprietary|Proprietary (MIT for the SDK)|Apache 2.0|
+|License|Apache 2.0|Proprietary|Free with VS Community|Apache 2.0|
