@@ -7,7 +7,7 @@ This section explains architectural decisions.
 ## Portable development
 Nibiru Mobile provides a high degree of portability among differents platforms. It is not focused on developing 100% portable apps. Instead, it aims to make easy cross-platform development reusing most of the components.
 
-Since [Java](http://www.java.com/en) is the base language (see next section), a common API is provided for both, [Android](http://www.android.com), [GWT](http://www.gwtproject.org) and [iOS](http://www.apple.com/es/ios/) platforms. This way, you can develop both, HTML5 applications (using GWT), native Android apps and native iOS apps (using [MultiOS Engine](https://multi-os-engine.org/)).
+Since [Java](http://www.java.com/en) is the base language (see next section), a common API is provided for [Android](http://www.android.com), [GWT](http://www.gwtproject.org) and [iOS](http://www.apple.com/es/ios/) platforms. This way, you can develop both, HTML5 applications (using GWT), native Android apps and native iOS apps (using [MultiOS Engine](https://multi-os-engine.org/)).
 
 ## Java platform
 [Java](http://www.java.com/en) was chosen because it is currently the most widespread platform within the enterprise applications, in addition to being easily portable to different environments and having many frameworks and libraries.
