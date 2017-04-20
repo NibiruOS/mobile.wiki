@@ -8,7 +8,7 @@ The `org.nibiru.mobile.core.api.app` package contains interfaces related to app 
 The [Bootstrap](../raw/master/org.nibiru.mobile.core/src/main/java/org/nibiru/mobile/core/api/app/Bootstrap.java) interface represents the steps which are neccessary in order to start the application on a given platform.
 To put it in another way, there are specific bootstrap for Android, GWT, etc.
 
-On the other hand, the [EntryPoint](../raw/master/org.nibiru.mobile.core/src/main/java/org/nibiru/mobile/core/api/app/Endpoint.java) interface represents startup logic which is application-specific, but platform independent.
+On the other hand, the [EntryPoint](../raw/master/org.nibiru.mobile.core/src/main/java/org/nibiru/mobile/core/api/app/EntryPoint.java) interface represents startup logic which is application-specific, but platform independent.
 
 Typically, there will be a unique entry point for each application. For example, you could have an entry point like this:
 
