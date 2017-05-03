@@ -23,5 +23,5 @@ Any idea/constructive criticism is welcome!
 # Implemented ideas
   * Adding a [UI](../../ui) abstraction layer (using an [abstract model](../../model) for bindings).
   * Lambda support
-   * GWT: 2.8
-   * Android: [Retrolambda](https://github.com/orfjackal/retrolambda)
+    * GWT: 2.8
+    * Android: [Retrolambda](https://github.com/orfjackal/retrolambda)
