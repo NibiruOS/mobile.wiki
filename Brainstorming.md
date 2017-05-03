@@ -21,7 +21,7 @@ Any idea/constructive criticism is welcome!
   * Server-client state synchronization. An object tree update protocol. This could be useful async update (for example, for concurrent edit)
 
 # Implemented ideas
-  * Adding a [abstract model](../../ui) abstraction layer (using an [abstract model](../../model) for bindings).
+  * Adding a [UI](../../ui) abstraction layer (using an [abstract model](../../model) for bindings).
   * Lambda support
    * GWT: 2.8
    * Android: [Retrolambda](https://github.com/orfjackal/retrolambda)
