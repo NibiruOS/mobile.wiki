@@ -11,7 +11,10 @@ The objective of this page is discussing ideas for future framework improvements
   * Developing IDE tools.
   * Code generation using annotations:
     * Improve REST services, supporting [Retrofit](http://square.github.io/retrofit/) annotations using code generation. Retrofit supports async callbacks, with a behavior pretty similar to GWT.
+      * [gwt-jackson](https://github.com/nmorel/gwt-jackson)
+      * [resty-gwt](http://resty-gwt.github.io/)
     * JSON serialization.
+      * [ig-json-parser](https://github.com/Instagram/ig-json-parser)
     * Layouts?
     * Generic persistence services (like Spring repositories).
     * i18n messages.
