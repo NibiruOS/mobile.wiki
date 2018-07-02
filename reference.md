@@ -1,4 +1,4 @@
-# Nibiru Mobile 0.4 Reference
+# Nibiru Mobile Reference
 ## Introduction
 1. [Framework objective](./reference_introduction_framework_objective)
 2. [Architecture](./reference_introduction_architecture)
@@ -15,16 +15,12 @@
 7. [Android](./reference_modules_android)
 8. [GWT](./reference_modules_gwt)
 9. [iOS](./reference_modules_ios)
-10. [Vaadin](./reference_modules_vaadin)
-10. [Windows Phone](./reference_modules_ios)
 
 ## Deployment
 11. [HTML](./reference_deployment_html)
 12. [Android](./reference_deployment_android)
 15. [Firefox OS](./reference_deployment_firefox_os)
 13. [iOS](./reference_deployment_ios)
-14. [Vaadin](./reference_deployment_vaadin)
-14. [Windows Phone](./reference_deployment_windows_phone)
 
 ## Commercial
 16. [Artwork](./reference_commercial_artwork)
