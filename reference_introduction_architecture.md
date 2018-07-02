@@ -1,8 +1,12 @@
 # Architecture
-This section explains architectural decisions.
-
 ## High-level diagram
 ![](../raw/develop/docs/architecture.png)
+## Technology stack
+The components are based on [JSR330](https://jcp.org/en/jsr/detail?id=330) dependency injection (Implemented on all platforms using [Dagger 2](http://google.github.io/dagger/)), but implementations are based on many technologies, such as:
+
+ * [HTML](http://en.wikipedia.org/wiki/HTML) platform: [GWT](http://www.gwtproject.org), [Apache Cordova](http://incubator.apache.org/cordova/), [PhoneGap](http://phonegap.com/), [persistence.js](http://persistencejs.org/), [MGWT](http://www.m-gwt.com/).
+ * [Android](https://www.android.com/) platform: [OrmLite](http://ormlite.com/).
+ * [iOS](http://www.apple.com/ios) platform: [Multi-OS Engine](https://software.intel.com/en-us/multi-os-engine).
 
 ## Portable development
 Nibiru Mobile provides a high degree of portability among differents platforms. It is not focused on developing 100% portable apps. Instead, it aims to make easy cross-platform development reusing most of the components.
