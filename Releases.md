@@ -16,12 +16,12 @@ This section contains information about changes made between different releases.
 
 # 0.4
   * Java 8 lambda support using GWT 2.8 and [Retrolambda](https://github.com/orfjackal/retrolambda)
-  * [Nibiru UI](../../../ui) abstraction layer.
-  * [Nibiru Model](../../../model) integration.
+  * [Nibiru UI](../../ui) abstraction layer.
+  * [Nibiru Model](../../model) integration.
   * [MultiOS Engine](https://software.intel.com/en-us/multi-os-engine/) support (instead of [RoboVM](https://robovm.com/)).
   * [Dagger 2](http://google.github.io/dagger/) support (instead of [Guice](https://github.com/google/guice)).
   * Package renaming to org.nibiru.mobile.
-  * [Nibiru Async](../../../async) integration and removal of callback-chain classes.
+  * [Nibiru Async](../../async) integration and removal of callback-chain classes.
 
 # 1.0.0
   * Bugfixing and API stabilization.
