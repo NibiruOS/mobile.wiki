@@ -2,7 +2,7 @@
 ## Introduction
 1. [Framework objective](./reference_introduction_framework_objective)
 2. [Architecture](./reference_introduction_architecture)
-3. [Setup](./Setup)
+3. [Setup](Setup)
 3. [Getting started](./reference_introduction_getting_started)
 
 ## Project Structure
