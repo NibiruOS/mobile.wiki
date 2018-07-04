@@ -3,8 +3,7 @@
 ### Apache Maven
 ```
 <dependency>
-    <groupId>io.github.nibiruos.
-</groupId>
+    <groupId>io.github.nibiruos.mobile</groupId>
     <artifactId>org.nibiru.mobile.core</artifactId>
     <version>1.0.0</version>
 </dependency>
